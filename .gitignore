@@ -1,0 +1,41 @@
+# Unity generated
+/Library/
+/Temp/
+/Obj/
+/Build/
+/Builds/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+
+# Unity asset meta files for ignored folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+
+# Visual Studio / Rider
+.vs/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+
+# Nova / ML artifacts
+*.gguf
+*.safetensors
+*.bin
+nova_*/

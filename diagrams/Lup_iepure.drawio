@@ -1,0 +1,190 @@
+<mxfile host="65bd71144e">
+    <diagram name="Page-1" id="EFH5O91iVgXAnwUCQaH1">
+        <mxGraphModel dx="741" dy="644" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1500" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="bridge" value="Unity ML-Agents Bridge&#xa;━━━━━━━━━━━━━━━━━━&#xa;C# Agent ↔ Python SNN&#xa;Socket local (~1ms/step)&#xa;━━━━━━━━━━━━━━━━━━&#xa;Unity side (C#):&#xa;• CollectObservations() → 7 valori&#xa;• OnActionReceived() → aplică mișcarea&#xa;Python side (Lava):&#xa;• Encode observații → spike trains&#xa;• SNN procesează → output spikes&#xa;• Decode spikes → acțiune continuă" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0ff;strokeColor=#6666cc;align=left;spacingLeft=8;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="440" y="180" width="240" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="eb1" value="observații C#" style="endArrow=classic;html=1;rounded=0;strokeColor=#6666cc;" parent="1" source="senzori" target="bridge" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eb2" value="spike trains" style="endArrow=classic;html=1;rounded=0;strokeColor=#9673a6;" parent="1" source="bridge" target="snn" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eb3" value="acțiune Python" style="endArrow=classic;html=1;rounded=0;strokeColor=#6666cc;" parent="1" source="snn" target="bridge" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="eb4" value="aplică în Unity" style="endArrow=classic;html=1;rounded=0;strokeColor=#6666cc;" parent="1" source="bridge" target="output" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="techstack" value="Stack Tehnic&#xa;━━━━━━━━━━━━━━━━━━&#xa;🎮 Unity (C#): simulare, fizică, teren&#xa;🐍 Python (Lava): SNN, R-STDP, training&#xa;🔧 ML-Agents: protocol comunicație&#xa;💻 Hardware: RTX 3090 (training rapid)&#xa;🧠 Target: comportament emergent&#xa;           (nu Intel Loihi 2 deocamdată)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=8;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="40" width="240" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="terrain" value="Unity Terrain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="440" y="40" width="200" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="lup" value="🐺 Dușmanul&#xa;(Lup / Vulpe / Orice)&#xa;━━━━━━━━━━━━━━━━━━&#xa;Lvl 1-2: reguli simple&#xa;Lvl 3: Behavior Tree&#xa;Lvl 4: PPO (învață din eșec)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="200" width="160" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="iepure" value="🐇 Iepurele&#xa;(SNN Agent)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="740" y="200" width="160" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="senzori" value="Senzori Iepure&#xa;━━━━━━━━━━━━━━━━━━&#xa;• Distanță dușman (raycast)&#xa;• Viteza dușmanului&#xa;• ⚡ Accelerația dușmanului&#xa;• Obstacole teren&#xa;• 🔋 Stamina curentă (0-100%)&#xa;• 🏠 Direcție vizuină (unghi)&#xa;• 🏠 Distanță vizuină&#xa;• 📐 Înălțime curentă (Y)&#xa;• 👁️ Line-of-sight blocat? (bool)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="370" width="200" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="snn" value="SNN — Python / Lava Framework&#xa;━━━━━━━━━━━━━━━━━━&#xa;Spiking Neural Network&#xa;+ R-STDP + Eligibility Traces&#xa;━━━━━━━━━━━━━━━━━━&#xa;Comunică via ML-Agents socket&#xa;Primeste: observații (7 senzori)&#xa;Trimite: acțiune (direcție + accelerație)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="440" y="370" width="200" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="output" value="Output Motor&#xa;━━━━━━━━━━━━━━━━━━&#xa;• Direcție (unghi mișcare)&#xa;• Accelerează (costă stamina)&#xa;• Decelerează / Stop&#xa;• Ascunde-te (recuperează stamina)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="440" y="560" width="200" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="death" value="💀 DEATH SPIKE&#xa;(reward negativ extrem)&#xa;━━━━━━━━━━━━━━━━━━&#xa;Cauze posibile:&#xa;• Prins de dușman&#xa;• 🔋 Stamina = 0 (epuizare)&#xa;• Căzut în groapă / foc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="410" width="180" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="stdp" value="R-STDP Update + Eligibility Traces&#xa;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#xa;Slăbește conexiunile care au precedat moartea.&#xa;Întărește cele care au precedat supraviețuirea.&#xa;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#xa;⏱ Eligibility trace = &#39;amintire sinaptică&#39;&#xa;a activităților recente (~200 pași înapoi)&#xa;→ death spike modulează decizii vechi,&#xa;   nu doar ultima acțiune" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;spacingLeft=8;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="580" width="250" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="redqueen" value="♻️ Co-evoluție — Red Queen&#xa;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#xa;Iepure mai inteligent →&#xa;  Lupul care nu se adaptează nu mai prinde&#xa;  → presiune selectivă pe lup&#xa;Lup mai inteligent →&#xa;  Iepurele vechi moare în primele generații&#xa;  → presiune selectivă pe iepure&#xa;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#xa;Forme diferite de inteligență:&#xa;🐇 Iepure: planificare temporală&#xa;          (stamina, timing, ascundere)&#xa;🐺 Lup: anticipare spațială&#xa;          (taie unghiuri, blochează vizuina)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff0f0;strokeColor=#b85450;fontStyle=2;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="800" width="270" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="tactics3d" value="🏔️ Tactici 3D Emergente&#xa;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#xa;Iepure învață (fără programare):&#xa;  • Urcă pe stâncă → lup pierde LoS&#xa;  • Stă sus până recuperează stamina&#xa;  • Coboară pe partea opusă lupului&#xa;  • Caută obiecte înalte în drumul spre vizuină&#xa;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#xa;Lup răspunde:&#xa;  • Ocoleste obstacolul&#xa;  • Așteaptă la bază (iepurele trebuie să coboare)&#xa;  • Blochează căile spre vizuină&#xa;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#xa;Nimeni nu a programat aceste tactici.&#xa;Apar din: raycast + LoS + stamina + reward" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6f3ff;strokeColor=#6c8ebf;fontStyle=2;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="1020" width="280" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="et3d" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#6c8ebf;dashed=1;" parent="1" source="redqueen" target="tactics3d" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="erq1" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#b85450;dashed=1;" parent="1" source="gen" target="redqueen" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="erq2" value="presiune" style="endArrow=classic;html=1;rounded=0;strokeColor=#b85450;dashed=1;strokeWidth=2;" parent="1" source="redqueen" target="lup" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="erq3" value="presiune" style="endArrow=classic;html=1;rounded=0;strokeColor=#82b366;dashed=1;strokeWidth=2;" parent="1" source="redqueen" target="iepure" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="gen" value="Generații repetate&#xa;→ comportament emerge natural&#xa;(fără reguli hardcodate)&#xa;━━━━━━━━━━━━━━━━━━&#xa;Iepurele învață: accelerație = pericol&#xa;Nu contează dacă e lup sau vulpe." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=2;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="390" y="720" width="280" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="stamina_learn" value="🧠 Ce emerge din generații?&#xa;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#xa;NU știe ecuații. Știe din moarte:&#xa;  &#39;sprint lung → mort înainte de vizuină&#39;&#xa;  &#39;prea lent → prins de dușman&#39;&#xa;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#xa;Comportament emergent:&#xa;  sprint 50m → stamina scăzută&#xa;  → ascundere (recuperez)&#xa;  → sprint 50m → mai aproape de vizuină&#xa;  → repeat până acasă&#xa;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#xa;Viteza nu e controlată direct —&#xa;e output al stamina + decizie SNN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=2;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="390" y="830" width="310" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="stamina_dyn" value="🔋 Stamina → Accelerație disponibilă&#xa;━━━━━━━━━━━━━━━━━━&#xa;Iepurele NU setează viteza direct.&#xa;Stamina dictează cât poate accelera:&#xa;• Stamina 100% → accelerație maximă&#xa;• Stamina 50% → accelerație redusă&#xa;• Stamina 10% → abia se mișcă&#xa;• Stamina 0% → DEATH SPIKE (epuizare)&#xa;━━━━━━━━━━━━━━━━━━&#xa;• Accelerare → consumă stamina rapid&#xa;• Mers lent → consumă puțin&#xa;• Ascunziș parțial (tufă) → +0.3%/frame&#xa;• Ascunziș complet (bârlog) → +1%/frame&#xa;• Dușman &lt;5m → recuperare STOP" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=8;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="830" width="300" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="poziție" style="endArrow=classic;html=1;rounded=0;strokeColor=#b85450;" parent="1" source="terrain" target="lup" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" value="poziție" style="endArrow=classic;html=1;rounded=0;strokeColor=#82b366;" parent="1" source="terrain" target="iepure" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" value="vânătoare" style="endArrow=block;startArrow=none;html=1;rounded=0;strokeColor=#b85450;strokeWidth=3;fontStyle=1;" parent="1" source="lup" target="iepure" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#82b366;" parent="1" source="iepure" target="senzori" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" value="input spikes" style="endArrow=classic;html=1;rounded=0;strokeColor=#9673a6;" parent="1" source="senzori" target="snn" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="output spikes" style="endArrow=classic;html=1;rounded=0;strokeColor=#9673a6;" parent="1" source="snn" target="output" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" value="mișcare" style="endArrow=classic;html=1;rounded=0;strokeColor=#82b366;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" parent="1" source="output" target="iepure" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="380" y="605"/>
+                            <mxPoint x="380" y="245"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e8" value="prinde iepurele" style="endArrow=block;html=1;rounded=0;strokeColor=#b85450;strokeWidth=2;fontStyle=1;" parent="1" source="lup" target="death" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#b85450;strokeWidth=2;" parent="1" source="death" target="stdp" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" value="weight update" style="endArrow=classic;html=1;rounded=0;strokeColor=#9673a6;strokeWidth=2;dashed=1;" parent="1" source="stdp" target="snn" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="320" y="630"/>
+                            <mxPoint x="320" y="425"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e11" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#82b366;dashed=1;" parent="1" source="output" target="gen" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e12" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#b85450;dashed=1;" parent="1" source="stdp" target="gen" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="vizuina" value="🏠 VIZUINA&#xa;(Scopul primar)&#xa;━━━━━━━━━━━━━━━━━━&#xa;✅ REWARD POZITIV MAJOR&#xa;→ Iepurele a supraviețuit&#xa;→ Generație nouă" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="750" y="560" width="170" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev1" value="ajunge acasă" style="endArrow=block;html=1;rounded=0;strokeColor=#82b366;strokeWidth=3;fontStyle=1;" parent="1" source="output" target="vizuina" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="curriculum_title" value="🎓 Terrain Complexity Curriculum" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="860" y="370" width="340" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="lvl1" value="Nivel 1 — Teren plat + Dușman simplu&#xa;→ Iepurele învață: fugi de accelerație" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9f9f9;strokeColor=#666666;align=left;spacingLeft=8;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="410" width="340" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="lvl2" value="Nivel 2 — + Obstacole + 🔋 Stamina activă&#xa;→ Fuga costă energie&#xa;→ Stamina = 0 → DEATH SPIKE (epuizare)&#xa;→ Iepurele învață: nu fugi oricum" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=8;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="470" width="340" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="lvl3" value="Nivel 3 — + Teren vertical (stânci, dâmburi)&#xa;→ Line-of-sight e blocat de obiecte&#xa;→ Iepurele învață: urcă = lup pierde contactul&#xa;→ A fugi spre groapă = tot DEATH SPIKE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;spacingLeft=8;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="530" width="340" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="lvl4" value="Nivel 4 — + Ascunzișuri + Dușman PPO&#xa;→ Ascunziș = recuperare stamina în siguranță&#xa;→ Iepurele învață: fug / mă ascund / aștept&#xa;→ Dușmanul învață să anticipeze" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;spacingLeft=8;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="600" width="340" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="lvl_note" value="⚡ Nivel următor se activează când&#xa;iepurele atinge prag de supraviețuire.&#xa;SNN-ul devine mai bogat la fiecare nivel —&#xa;mai mulți neuroni, mai multe tipuri de spikes." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=2;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="675" width="340" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="attention" value="⚠️ Atenție concurentă&#xa;━━━━━━━━━━━━━━━━━━━━━━&#xa;La Nivel 3+, SNN-ul trebuie să&#xa;prioritizeze între stimuli multipli:&#xa;• Lup vs. Groapă vs. Foc&#xa;• 🔋 Stamina scăzută → nu mai pot fugi&#xa;• Fug acum sau mă ascund și recuperez?&#xa;→ emerge ceva analog atenției + planificării" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=2;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="180" width="280" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="ec1" value="" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#666666;" parent="1" source="lvl1" target="lvl2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ec2" value="" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#d6b656;" parent="1" source="lvl2" target="lvl3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ec3" value="" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#d79b00;" parent="1" source="lvl3" target="lvl4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ec4" value="" style="endArrow=open;endFill=0;html=1;rounded=0;strokeColor=#82b366;" parent="1" source="lvl4" target="lvl_note" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ec5" value="complexitate crește" style="endArrow=classic;html=1;rounded=0;strokeColor=#6c8ebf;dashed=1;entryX=0.482;entryY=-0.05;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="terrain" target="curriculum_title" edge="1">
+                    <mxGeometry x="0.0165" y="19" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ec6" value="forțează" style="endArrow=classic;html=1;rounded=0;strokeColor=#9673a6;dashed=1;" parent="1" source="lvl3" target="attention" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ec7" value="emerge în SNN" style="endArrow=classic;html=1;rounded=0;strokeColor=#9673a6;dashed=1;" parent="1" source="attention" target="snn" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="es1" value="~200m → moarte" style="endArrow=classic;html=1;rounded=0;strokeColor=#b85450;strokeWidth=2;dashed=1;" parent="1" source="death" target="stamina_learn" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="es2" value="propagă înapoi 200 pași" style="endArrow=classic;html=1;rounded=0;strokeColor=#9673a6;strokeWidth=2;dashed=1;" parent="1" source="stamina_learn" target="stdp" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="es3" value="valoare senzor" style="endArrow=classic;html=1;rounded=0;strokeColor=#6c8ebf;dashed=1;" parent="1" source="stamina_dyn" target="senzori" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="es4" value="stamina=0" style="endArrow=block;html=1;rounded=0;strokeColor=#b85450;strokeWidth=2;" parent="1" source="stamina_dyn" target="death" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="es5" value="" style="endArrow=classic;html=1;rounded=0;strokeColor=#82b366;dashed=1;" parent="1" source="gen" target="stamina_learn" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
